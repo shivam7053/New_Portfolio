@@ -1,0 +1,11 @@
+.research-card {
+  background-color: rgba(255, 255, 255, 0.9); /* Slightly transparent */
+  border: none;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.abstract-text {
+  font-size: 0.9rem;
+  text-align: justify;
+  line-height: 1.6;
+}

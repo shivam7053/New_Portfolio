@@ -51,6 +51,34 @@ const projects = [
     imageUrl: require('../components/projects/Port-Next.png'),
     link: 'https://shivamkoli108.netlify.app/',
   },
+  {
+    id: 7,
+    name: 'RagaVachika-Learning-Platform',
+    description: 'Full Flashed Payment, E-mail notification supported, learning platform',
+    imageUrl: require('../components/projects/raga.png'),
+    link: 'https://ragavachika.netlify.app/',
+  },
+  {
+    id: 8,
+    name: 'DailyToolss',
+    description: 'Website for ease the office workflow',
+    imageUrl: require('../components/projects/dailytool.png'),
+    link: 'https://dailytoolsss.netlify.app/',
+  },
+  {
+    id: 9,
+    name: 'FreeTestApi',
+    description: 'Website of free testing apis',
+    imageUrl: require('../components/projects/FreeTestApi.png'),
+    link: 'https://freetestapi.netlify.app/',
+  },
+  {
+    id: 10,
+    name: 'ShreeTechServices',
+    description: 'Website to give the freelancing services',
+    imageUrl: require('../components/projects/ShreeTech.png'),
+    link: 'https://shreetechservices.netlify.app/',
+  },
 ];
 
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Container, Row, Col, Card } from 'react-bootstrap';
+import { Container, Grid, Card, Title, Text, Image, Box } from '@mantine/core';
 import { motion } from 'framer-motion';
 import cert1 from '../certifcates/cert1.png';
 import cert2 from '../certifcates/cert2.png';
@@ -18,31 +18,42 @@ const certificates = [
 
 function Certificates() {
   return (
-    <section id="certificates" className="py-5" style={{backgroundImage:`url(${certback})`}}>
-      <Container>
-        <h2 className="text-center mb-4">Certificates</h2>
-        <Row className="justify-content-center">
+    <Box 
+      component="section" 
+      id="certificates" 
+      mih="100vh"
+      style={{
+        backgroundImage:`url(${certback})`, 
+        backgroundSize: 'cover',
+        padding: '80px 0' // Keep internal padding for section content
+      }}
+    >
+      <Container size="lg">
+        <Title order={2} ta="center" mb="xl" c="white">Certificates</Title>
+        <Grid gutter="lg" justify="center">
           {certificates.map((cert, index) => (
-            <Col xs={12} md={6} lg={4} key={index} className="mb-4">
+            <Grid.Col key={index} span={{ base: 12, md: 6, lg: 4 }}>
               <motion.div
                 className="cert-card"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 1 }}
               >
-                <Card>
-                  <Card.Img variant="top" src={cert.img} />
-                  <Card.Body>
-                    <Card.Title>{cert.title}</Card.Title>
-                    <Card.Text>{cert.description}</Card.Text>
-                  </Card.Body>
+                <Card shadow="sm" padding="lg" radius="md" withBorder>
+                  <Card.Section>
+                    <Image src={cert.img} height={200} alt={cert.title} />
+                  </Card.Section>
+                  <Box mt="md">
+                    <Text fw={700} size="lg">{cert.title}</Text>
+                    <Text size="sm" c="dimmed">{cert.description}</Text>
+                  </Box>
                 </Card>
               </motion.div>
-            </Col>
+            </Grid.Col>
           ))}
-        </Row>
+        </Grid>
       </Container>
-    </section>
+    </Box>
   );
 }
 

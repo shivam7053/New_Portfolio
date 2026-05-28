@@ -1,32 +1,47 @@
 import React from 'react';
-import { Link } from 'react-router-dom'; // Import Link from react-router-dom
-import { Navbar, Nav } from 'react-bootstrap';
+import { Link } from 'react-router-dom';
+import { Container, Group, Anchor, Box } from '@mantine/core';
 import { FaInstagram, FaTwitter, FaLinkedin, FaGithub } from 'react-icons/fa';
 
 function NavigationBar() {
   return (
-    <Navbar bg="dark" variant="dark" sticky="top" expand="lg">
-      <Navbar.Brand as={Link} to="/">ShivamKoli</Navbar.Brand> {/* Link to the home page */}
-      
-      <Navbar.Toggle aria-controls="basic-navbar-nav" />
-      <Navbar.Collapse id="basic-navbar-nav">
-        <Nav className="mr-auto">
-          <Nav.Link as={Link} to="/">Home</Nav.Link> {/* Update to use react-router-dom Link */}
-          <Nav.Link as={Link} to="/about">About Me</Nav.Link> {/* Update to use react-router-dom Link */}
-          <Nav.Link as={Link} to="/projects">Projects</Nav.Link> {/* Update to use react-router-dom Link */}
-          <Nav.Link as={Link} to="/certificates">Certificates</Nav.Link> {/* Update to use react-router-dom Link */}
-        </Nav>
-        <Nav>
-          <Nav.Link href="https://www.instagram.com/shivamkoli.tech/" target="_blank"><FaInstagram /></Nav.Link>
-          <Nav.Link href="https://x.com/DevOpsShivam" target="_blank"><FaTwitter /></Nav.Link>
-          <Nav.Link href="https://www.linkedin.com/public-profile/settings?trk=d_flagship3_profile_self_view_public_profile" target="_blank"><FaLinkedin /></Nav.Link>
-          <Nav.Link href="https://github.com/shivam7053" target="_blank"><FaGithub /></Nav.Link>
-        </Nav>
-      </Navbar.Collapse>
-      <Nav className="ml-auto">
-        <Nav.Link href="#home" className="text-white" style={{marginRight:"20px"}}>|| Jai Mata Di ||</Nav.Link>
-      </Nav>
-    </Navbar>
+    <Box component="nav" py="sm" bg="dark" style={{ position: 'sticky', top: 0, zIndex: 100 }}>
+      <Container size="lg">
+        <Group justify="space-between">
+          <Anchor component={Link} to="/" c="white" fw={700} size="lg" underline="never">
+            ShivamKoli
+          </Anchor>
+
+          <Group gap="xl">
+            <Group gap="md">
+              <Anchor component={Link} to="/" c="white" size="sm">Home</Anchor>
+              <Anchor component={Link} to="/about" c="white" size="sm">About Me</Anchor>
+              <Anchor component={Link} to="/projects" c="white" size="sm">Projects</Anchor>
+              <Anchor component={Link} to="/certificates" c="white" size="sm">Certificates</Anchor>
+            </Group>
+
+            <Group gap="sm">
+              <Anchor href="https://www.instagram.com/shivamkoli.tech/" target="_blank" c="white">
+                <FaInstagram size={18} />
+              </Anchor>
+              <Anchor href="https://x.com/DevOpsShivam" target="_blank" c="white">
+                <FaTwitter size={18} />
+              </Anchor>
+              <Anchor href="https://www.linkedin.com/public-profile/settings" target="_blank" c="white">
+                <FaLinkedin size={18} />
+              </Anchor>
+              <Anchor href="https://github.com/shivam7053" target="_blank" c="white">
+                <FaGithub size={18} />
+              </Anchor>
+            </Group>
+          </Group>
+
+          <Box c="white" visibleFrom="md" size="sm">
+            || Jai Mata Di ||
+          </Box>
+        </Group>
+      </Container>
+    </Box>
   );
 }
 

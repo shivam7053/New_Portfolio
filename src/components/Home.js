@@ -1,6 +1,6 @@
 import React from 'react';
-import { Container, Row, Col } from 'react-bootstrap';
 import { motion } from 'framer-motion';
+import { Container, Button, Grid, Box } from '@mantine/core'; // Import Mantine components
 import {ReactTyped} from 'react-typed'; // Correct import for ReactTyped
 import profilePic from '../assets/profile.jpg'; // Replace with your image
 import homeBackground from '../assets/home-background.jpg';
@@ -12,14 +12,28 @@ import tech4 from '../technology/tech4.png';
 
 
 function Home() {
-  return (
-    <section id="home" className="d-flex flex-column justify-content-center align-items-center text-center min-vh-100 bg-primary text-white" style={{ backgroundImage: `url(${homeBackground})` }}>
+  return ( 
+    <Box 
+      component="section" 
+      id="home" 
+      mih="100vh" 
+      style={{ 
+        display: 'flex', 
+        flexDirection: 'column', 
+        justifyContent: 'center', 
+        alignItems: 'center', 
+        textAlign: 'center', 
+        backgroundImage: `url(${homeBackground})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        color: 'white'
+      }}
+    >
       <Container>
         <motion.img 
           src={profilePic} 
           alt="Profile" 
-          className="img-fluid rounded-circle mb-4" 
-          style={{ width: '150px' }}
+          style={{ width: '150px', borderRadius: '50%', marginBottom: '20px' }} // Removed display:block, margin:0 auto as flex container will center
           initial={{ opacity: 0 }} 
           animate={{ opacity: 1 }} 
           transition={{ duration: 1 }}
@@ -50,14 +64,14 @@ function Home() {
             className="typed-text" // Add a className for styling if needed
           />
         </motion.p>
-        <a href="/1.pdf" className="btn btn-light" download>Download Resume</a>
+        <Button component="a" href="/1.pdf" download variant="dark" size="md" mt="md">Download Resume</Button>
       </Container>
 
       {/* Technology Section */}
-      <section id="technologies" className="mt-5">
+      <Box component="section" id="technologies" mt="xl" pb="xl">
         <Container>
-          <Row className="justify-content-center">
-            <Col xs={3} md={2} className="d-flex justify-content-center mb-3">
+          <Grid justify="center">
+            <Grid.Col span={{ base: 3, md: 2 }} display="flex" justify="center" mb="md">
               <motion.div
                 className="tech-box"
                 initial={{ opacity: 0 }}
@@ -67,12 +81,11 @@ function Home() {
                 <img
                   src={tech1}
                   alt="Tech 1"
-                  className="img-fluid"
-                  style={{ width: '100%' }}
+                  style={{ width: '100%', height: 'auto' }}
                 />
               </motion.div>
-            </Col>
-            <Col xs={3} md={2} className="d-flex justify-content-center mb-3">
+            </Grid.Col>
+            <Grid.Col span={{ base: 3, md: 2 }} display="flex" justify="center" mb="md">
               <motion.div
                 className="tech-box"
                 initial={{ opacity: 0 }}
@@ -82,12 +95,11 @@ function Home() {
                 <img
                   src={tech2}
                   alt="Tech 2"
-                  className="img-fluid"
-                  style={{ width: '100%' }}
+                  style={{ width: '100%', height: 'auto' }}
                 />
               </motion.div>
-            </Col>
-            <Col xs={3} md={2} className="d-flex justify-content-center mb-3">
+            </Grid.Col>
+            <Grid.Col span={{ base: 3, md: 2 }} display="flex" justify="center" mb="md">
               <motion.div
                 className="tech-box"
                 initial={{ opacity: 0 }}
@@ -97,12 +109,11 @@ function Home() {
                 <img
                   src={tech3}
                   alt="Tech 3"
-                  className="img-fluid"
-                  style={{ width: '100%' }}
+                  style={{ width: '100%', height: 'auto' }}
                 />
               </motion.div>
-            </Col>
-            <Col xs={3} md={3} className="d-flex justify-content-center mb-3">
+            </Grid.Col>
+            <Grid.Col span={{ base: 3, md: 3 }} display="flex" justify="center" mb="md">
               <motion.div
                 className="tech-box"
                 initial={{ opacity: 0 }}
@@ -112,15 +123,14 @@ function Home() {
                 <img
                   src={tech4}
                   alt="Tech 4"
-                  className="img-fluid"
-                  style={{ width: '100%' }}
+                  style={{ width: '100%', height: 'auto' }}
                 />
               </motion.div>
-            </Col>
-          </Row>
+            </Grid.Col>
+          </Grid>
         </Container>
-      </section>
-    </section>
+      </Box>
+    </Box>
   );
 }
 

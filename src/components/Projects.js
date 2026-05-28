@@ -1,6 +1,6 @@
 import React from 'react';
 import ProjectCard from './ProjectCard';
-import { Container, Row, Col } from 'react-bootstrap';
+import { Container, Grid, Title, Box } from '@mantine/core';
 import { motion } from 'framer-motion';
 import projectsBackground from '../assets/projects-background.jpg';
 
@@ -84,25 +84,33 @@ const projects = [
 
 function Projects() {
   return (
-    <section id="projects" className="min-vh-100 bg-light" style={{ backgroundImage: `url(${projectsBackground})`, paddingTop: '40px' }}>
-      <Container>
-        <motion.h2 
-          className="text-center mb-4"
-          initial={{ opacity: 0 }} 
-          animate={{ opacity: 1 }} 
+    <Box 
+      component="section" 
+      id="projects" 
+      mih="100vh"
+      style={{ 
+        backgroundImage: `url(${projectsBackground})`, 
+        backgroundSize: 'cover',
+        padding: '80px 0' // Keep internal padding for section content
+      }}
+    >
+      <Container size="lg">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
           transition={{ duration: 1 }}
         >
-          Projects
-        </motion.h2>
-        <Row>
+          <Title order={2} ta="center" mb="xl">Projects</Title>
+        </motion.div>
+        <Grid gutter="lg">
           {projects.map(project => (
-            <Col md={4} key={project.id} className="mb-4">
+            <Grid.Col span={{ base: 12, sm: 6, md: 4 }} key={project.id}>
               <ProjectCard project={project} />
-            </Col>
+            </Grid.Col>
           ))}
-        </Row>
+        </Grid>
       </Container>
-    </section>
+    </Box>
   );
 }
 

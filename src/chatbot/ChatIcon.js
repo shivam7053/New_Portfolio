@@ -1,13 +1,24 @@
 // src/ChatIcon.js
 import React from 'react';
-import './ChatIcon.css'; // Ensure you create this CSS file
+import { ActionIcon, Image } from '@mantine/core';
 import chaticon from "./chaticon.png"
 
 const ChatIcon = ({ onClick }) => {
   return (
-    <div className="chat-icon" onClick={onClick}>
-      <img src={chaticon} alt="Chat Icon" /> {/* Use your chat icon image here */}
-    </div>
+    <ActionIcon
+      onClick={onClick}
+      size={60}
+      radius="xl"
+      variant="filled"
+      color="blue"
+      shadow="md"
+      pos="fixed"
+      bottom={20}
+      right={20}
+      style={{ zIndex: 1000 }}
+    >
+      <Image src={chaticon} alt="Chat Icon" width={40} height={40} />
+    </ActionIcon>
   );
 };
 

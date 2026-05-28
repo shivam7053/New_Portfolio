@@ -1,40 +1,29 @@
 import React from 'react';
-import { Container } from 'react-bootstrap';
+import { Container, Group, Text, Image, Anchor, Box } from '@mantine/core';
 import { FaInstagram, FaTwitter,FaGithub,FaLinkedin } from 'react-icons/fa';
 import collegeLogo from '../assets/college-logo.png';
 import './Footer.css';
 
 function Footer() {
   return (
-    <footer className="footer fixed-bottom bg-dark text-white py-2">
-      <Container className="d-flex justify-content-between align-items-center">
-        {/* College Logo */}
-        <div className="footer-logo">
-          <img src={collegeLogo} alt="College Logo" className="college-logo" />
-        </div>
+    <Box component="footer" bg="dark" py="xs" style={{ position: 'fixed', bottom: 0, width: '100%', color: 'white', zIndex: 100 }}>
+      <Container size="lg">
+        <Group justify="space-between">
+          <Box>
+            <Image src={collegeLogo} alt="College Logo" h={30} w="auto" />
+          </Box>
 
-        {/* Footer Description */}
-        <div className="footer-description">
-          <p className="mb-0">&copy; 2024 ShivamKoli. All rights reserved.</p>
-        </div>
+          <Text size="xs">&copy; 2024 ShivamKoli. All rights reserved.</Text>
 
-        {/* Social Media Links */}
-        <div className="footer-social d-flex">
-          <a href="https://www.instagram.com/shivamkoli.tech/" target="_blank" rel="noopener noreferrer" className="text-white mx-2">
-            <FaInstagram />
-          </a>
-          <a href="https://x.com/DevOpsShivam" target="_blank" rel="noopener noreferrer" className="text-white mx-2">
-            <FaTwitter />
-          </a>
-          <a href="https://www.linkedin.com/public-profile/settings?trk=d_flagship3_profile_self_view_public_profile" target="_blank" rel="noopener noreferrer" className="text-white mx-2">
-            <FaLinkedin />
-          </a>
-          <a href="https://github.com/shivam7053" target="_blank" rel="noopener noreferrer" className="text-white mx-2">
-              <FaGithub />
-          </a>
-        </div>
+          <Group gap="md">
+            <Anchor href="https://www.instagram.com/shivamkoli.tech/" target="_blank" c="white"><FaInstagram /></Anchor>
+            <Anchor href="https://x.com/DevOpsShivam" target="_blank" c="white"><FaTwitter /></Anchor>
+            <Anchor href="https://www.linkedin.com/public-profile/settings" target="_blank" c="white"><FaLinkedin /></Anchor>
+            <Anchor href="https://github.com/shivam7053" target="_blank" c="white"><FaGithub /></Anchor>
+          </Group>
+        </Group>
       </Container>
-    </footer>
+    </Box>
   );
 }
 

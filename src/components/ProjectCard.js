@@ -1,5 +1,5 @@
 import React from 'react';
-import { Card } from 'react-bootstrap';
+import { Card, Image, Text, Button, Group } from '@mantine/core';
 import { motion } from 'framer-motion';
 
 function ProjectCard({ project }) {
@@ -9,17 +9,26 @@ function ProjectCard({ project }) {
       animate={{ opacity: 1, y: 0 }} 
       transition={{ duration: 0.5 }}
     >
-      <Card>
-        {/* Ensure the src matches the correct property */}
-        <Card.Img variant="top" src={project.imageUrl} alt={project.name} />
-        <Card.Body>
-          {/* Use the correct property for the title */}
-          <Card.Title>{project.name}</Card.Title>
-          <Card.Text>{project.description}</Card.Text>
-          <a href={project.link} className="btn btn-primary" target="_blank" rel="noopener noreferrer">
-            View Project
-          </a>
-        </Card.Body>
+      <Card shadow="sm" padding="lg" radius="md" withBorder>
+        <Card.Section>
+          <Image
+            src={project.imageUrl}
+            height={160}
+            alt={project.name}
+          />
+        </Card.Section>
+
+        <Group justify="space-between" mt="md" mb="xs">
+          <Text fw={500}>{project.name}</Text>
+        </Group>
+
+        <Text size="sm" c="dimmed" mb="md">
+          {project.description}
+        </Text>
+
+        <Button component="a" href={project.link} target="_blank" rel="noopener noreferrer" variant="light" color="blue" fullWidth radius="md">
+          View Project
+        </Button>
       </Card>
     </motion.div>
   );
